@@ -1,13 +1,31 @@
-//import { useState } from 'react'
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
-import './App.css'
+import MainLayout from './components/MainLayout';
+import WelcomeScreen from './Pages/WelcomeScreen/WelcomeScreen';
+import POSRegister from './Pages/POSRegister/POSRegister';
+import InventoryScreen from './Pages/InventoryScreen/InventoryScreen';
+import ProductCatalogScreen from './Pages/ProductCatalogScreen/ProductCatalogScreen';
+import ReportsScreen from './Pages/ReportsScreen/ReportsScreen';
+import NotFoundScreen from './Pages/NotFoundScreen/NotFoundScreen';
 
 export default function App() {
     return (
-        <div className="flex min-h-screen items-center justify-center bg-slate-900 text-white">
-            <h1 className="text-3xl font-bold text-emerald-400">
-                POS System Layout Ready!
-            </h1>
-        </div>
-    )
+        <BrowserRouter>
+            <Routes>
+                {/* Full-screen pages */}
+                <Route path="/" element={<WelcomeScreen />} />
+                <Route path="/checkout" element={<POSRegister />} />
+
+                {/* Dashboard layout with shared top navigation bar */}
+                <Route element={<MainLayout />}>
+                    <Route path="/inventory" element={<InventoryScreen />} />
+                    <Route path="/products" element={<ProductCatalogScreen />} />
+                    <Route path="/reports" element={<ReportsScreen />} />
+                </Route>
+
+                {/* Fallback */}
+                <Route path="*" element={<NotFoundScreen />} />
+            </Routes>
+        </BrowserRouter>
+    );
 }

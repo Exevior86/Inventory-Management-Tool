@@ -1,0 +1,17 @@
+{
+  "usesTypeScript": true,
+  "usesStyledComponents": false,
+  "usesCssModules": false,
+  "testLibrary": "Vitest",
+  "component": {
+    "default": {
+      "path": "src/pages",
+      "withStyle": false,
+      "withTest": true,
+      "withStory": false,
+      "withLazy": false
+    }
+  },
+  "usesCssModule": false,
+  "cssPreprocessor": "css"
+}
